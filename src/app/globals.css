@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* ✅ ADICIONADO: ajustes suaves (não muda o layout) */
+  --sb-text-scale: 1;
+  --sb-radius: 16px;
+  --sb-gap: 14px;
+  --sb-pad: 14px;
+}
+
+/* Mantém seu tema inline */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ✅ Mantém o design padrão */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   ✅ ADIÇÕES RESPONSIVAS (SEM QUEBRAR COLUNAS / LAYOUT)
+   ========================================================= */
+
+/* 1) Tipografia suave: reduz só um pouco quando a tela fica menor
+      (não altera "estrutura", só leitura e harmonia) */
+@media (max-width: 1280px) {
+  :root { --sb-text-scale: 0.98; }
+}
+@media (max-width: 1024px) {
+  :root { --sb-text-scale: 0.96; --sb-gap: 12px; --sb-pad: 12px; }
+}
+@media (max-width: 768px) {
+  :root { --sb-text-scale: 0.94; --sb-gap: 10px; --sb-pad: 12px; }
+}
+@media (max-width: 480px) {
+  :root { --sb-text-scale: 0.92; --sb-gap: 10px; --sb-pad: 10px; }
+}
+
+/* Aplica escala de fonte sem “explodir” o Tailwind:
+   - só ajusta textos comuns e inputs
+   - não mexe em widths/colunas */
+html, body {
+  text-size-adjust: 100%;
+}
+
+/* Reduz 4px da fonte base quando o layout muda (telas menores) */
+@media (max-width: 1024px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+.sb-scale {
+  font-size: calc(16px * var(--sb-text-scale));
+}
+
+/* Use .sb-scale no container principal do App (ex: <main> ou wrapper)
+   -> eu te digo onde colocar já já */
+
+/* 2) Evita compressão feia de tabelas/colunas:
+      qualquer tabela dentro de .sb-table-wrap ganha scroll horizontal */
+.sb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mantém colunas legíveis (não “espreme”) */
+.sb-table-wrap table {
+  min-width: 980px; /* ajuste se quiser: 900/1100 */
+}
+
+/* 3) Gráficos: nunca “corta” tooltip e não estoura o layout */
+.sb-chart-wrap {
+  position: relative;
+  overflow: visible; /* deixa tooltip aparecer */
+}
+
+/* 4) Cartões/KPIs: mantém proporção sem destruir layout */
+.sb-card {
+  border-radius: var(--sb-radius);
+  padding: var(--sb-pad);
+}
+
+.sb-kpi-grid {
+  display: grid;
+  gap: var(--sb-gap);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Responsivo sem “apertar” conteúdo: quebra em 2 colunas / 1 coluna */
+@media (max-width: 1024px) {
+  .sb-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sb-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5) Inputs do header: evita ficar gigante ou minúsculo */
+.sb-search {
+  width: 360px;
+  max-width: 45vw;
+}
+@media (max-width: 768px) {
+  .sb-search {
+    width: 100%;
+    max-width: 100%;
+  }
+}
